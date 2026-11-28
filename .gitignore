@@ -3,6 +3,7 @@
 *.local
 .DS_Store
 
-# Large media files to keep repository small for GitHub (GitHub limit is 100MB, recommended <50MB)
-public/assets/videos/
-*.mov
+# Large source mov/uncompressed files (keep wormhole-bg.mp4 tracked for Vercel)
+public/assets/videos/*.mov
+public/assets/videos/wormhole.mp4
+public/assets/videos/wormhole-1080p.mp4

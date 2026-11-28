@@ -24,17 +24,10 @@ const ParallaxBackground = () => {
             loop
             muted
             playsInline
+            preload="auto"
             className="w-full h-full object-cover object-center"
           >
-            {/* Optimized compressed local video fallback (19MB, fast & smooth) */}
-            <source src="/assets/videos/wormhole-1080p.mp4" type="video/mp4" />
-            <source src="/assets/videos/wormhole.mp4" type="video/mp4" />
-            {/* Google Drive Direct Stream link */}
-            <source
-              src="https://drive.google.com/uc?export=download&id=1en-wZistzsGg0Mi3TKJ0dQFPZjgcCzN0"
-              type="video/mp4"
-            />
-            <source src="/assets/videos/wormhole.mov" type="video/quicktime" />
+            <source src="/assets/videos/wormhole-bg.mp4" type="video/mp4" />
           </video>
         </motion.div>
 
