@@ -1,1 +1,8 @@
 /node_modules
+/dist
+*.local
+.DS_Store
+
+# Large media files to keep repository small for GitHub (GitHub limit is 100MB, recommended <50MB)
+public/assets/videos/
+*.mov
