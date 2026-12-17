@@ -44,7 +44,7 @@ const About = () => (
         <p className="font-mono text-xs uppercase tracking-widest text-cyan-200">
           IST · UTC +05:30
         </p>
-        <h3 className="mt-2 text-2xl font-semibold">Thalassery, Kerala, India</h3>
+        <h3 className="mt-2 text-2xl font-semibold">Kerala, India</h3>
         <p className="mt-1 text-slate-300">Open to remote work worldwide</p>
         <div aria-hidden="true" className="absolute top-32 left-1/2 -z-10 w-[30rem] -translate-x-1/2">
           <Globe />
