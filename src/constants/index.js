@@ -202,13 +202,8 @@ export const myProjects = [
 
 export const mySocials = [
   {
-    name: "Email",
-    href: "mailto:abhiramsanthosh2@gmail.com",
-    icon: "/assets/socials/whatsApp.svg",
-  },
-  {
-    name: "Linkedin",
-    href: "https://linkedin.com",
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/abhiramsanthosh2/",
     icon: "/assets/socials/linkedIn.svg",
   },
   {
