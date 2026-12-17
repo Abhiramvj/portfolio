@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ProjectDetails from "./ProjectDetails";
 
 const Project = ({
@@ -10,7 +10,7 @@ const Project = ({
   tags,
   setPreview,
 }) => {
-  const [isHidden, setIsHidden] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
       <div
@@ -20,22 +20,27 @@ const Project = ({
       >
         <div>
           <p className="text-2xl">{title}</p>
-          <div className="flex gap-5 mt-2 text-sand">
+          <div className="flex flex-wrap gap-x-5 gap-y-1 mt-2 text-sand">
             {tags.map((tag) => (
               <span key={tag.id}>{tag.name}</span>
             ))}
           </div>
         </div>
         <button
-          onClick={() => setIsHidden(true)}
+          aria-haspopup="dialog"
+          aria-label={`Read more about ${title}`}
+          onClick={() => {
+            setPreview(null);
+            setIsOpen(true);
+          }}
           className="flex items-center gap-1 cursor-pointer hover-animation"
         >
           Read More
-          <img src="assets/arrow-right.svg" className="w-5" />
+          <span aria-hidden="true">→</span>
         </button>
       </div>
       <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent h-[1px] w-full" />
-      {isHidden && (
+      {isOpen && (
         <ProjectDetails
           title={title}
           description={description}
@@ -43,7 +48,7 @@ const Project = ({
           image={image}
           tags={tags}
           href={href}
-          closeModal={() => setIsHidden(false)}
+          closeModal={() => setIsOpen(false)}
         />
       )}
     </>

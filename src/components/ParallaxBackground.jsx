@@ -9,8 +9,8 @@ const ParallaxBackground = () => {
   const scale = useTransform(smoothScroll, [0, 0.5], [1, 1.05]);
 
   return (
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-screen h-screen overflow-hidden pointer-events-none z-0">
-      {/* Full viewport edge-to-edge wormhole background */}
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+      {/* Edge-to-edge wormhole background filling 100% of the viewport */}
       <motion.div
         className="absolute inset-0 w-full h-full"
         style={{

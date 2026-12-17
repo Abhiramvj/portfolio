@@ -1,5 +1,21 @@
 export const myProjects = [
   {
+    id: 6,
+    title: "Travel Log",
+    description: "A digital travel journal that connects trip entries to an interactive map.",
+    subDescription: [
+      "Pin places you’ve visited, record dates and activities for each stop, and revisit your trips on a timeline.",
+    ],
+    image: "/assets/projects/travel-log.png",
+    href: "https://nuxt-travel-log-ten-alpha.vercel.app/",
+    tags: [
+      { id: 1, name: "Nuxt" },
+      { id: 2, name: "Vue.js" },
+      { id: 3, name: "MapLibre" },
+      { id: 4, name: "Drizzle ORM" },
+    ],
+  },
+  {
     id: 1,
     title: "Appointment Booking System",
     description:
@@ -10,9 +26,9 @@ export const myProjects = [
       "Architected and deployed a 4-part cloud infrastructure across AWS EC2, VPC, RDS PostgreSQL, and S3.",
       "Containerized a 4-service stack (Laravel, PostgreSQL, Redis, Nginx) using Docker Compose for streamlined development and deployment.",
     ],
-    href: "https://github.com",
     logo: "",
-    image: "/assets/projects/accessories.jpg",
+    image: "/assets/projects/appointment.png",
+    href: "https://github.com/Abhiramiocod/appointment-booking-system",
     tags: [
       {
         id: 1,
@@ -57,9 +73,8 @@ export const myProjects = [
       "Automated complex administrative workflows across 2 departments (HR and Admin).",
       "Delivered a fluid, single-page reactive application experience using Inertia.js with Laravel and Vue.js.",
     ],
-    href: "https://github.com",
     logo: "",
-    image: "/assets/projects/auth-system.jpg",
+    image: "/assets/projects/orgnice.png",
     tags: [
       {
         id: 1,
@@ -94,9 +109,7 @@ export const myProjects = [
       "Delivered end-to-end development of core Admin and Accounts modules.",
       "Contributed to Admin Analytics module and custom platform integrations.",
     ],
-    href: "https://github.com",
     logo: "",
-    image: "/assets/projects/blazor-app.jpg",
     tags: [
       {
         id: 1,
@@ -132,7 +145,7 @@ export const myProjects = [
     ],
     href: "https://premier-league-bice.vercel.app/",
     logo: "",
-    image: "/assets/projects/elearning.jpg",
+    image: "/assets/projects/premier-league recap.png",
     tags: [
       {
         id: 1,
@@ -166,9 +179,7 @@ export const myProjects = [
       "Integrated OpenCV and Pillow image processing pipelines for camera capture and frame pre-processing.",
       "Constructed a lightweight interactive GUI with Tkinter for desktop execution and instant inference visualization.",
     ],
-    href: "https://github.com",
     logo: "",
-    image: "/assets/projects/game-engine.jpg",
     tags: [
       {
         id: 1,
@@ -209,26 +220,24 @@ export const mySocials = [
 
 export const experiences = [
   {
+    category: "Work",
     title: "Software Developer",
     job: "IOCOD Infotech, Kozhikode",
     date: "Apr 2025 – Sep 2026",
     contents: [
-      "Developed and deployed a production ERP system using Laravel and Vue.js, supporting 100+ concurrent users.",
-      "Built and maintained RESTful APIs, backend business logic, and database operations for two production applications: the internal ERP and Easify.",
-      "Delivered end-to-end development of two core Easify modules—Admin and Accounts—covering backend functionality, API integration, and frontend interfaces.",
-      "Integrated GoHighLevel, Easify, and Gleap using webhooks and two-way chat synchronization, eliminating manual conversation re-entry across platforms.",
-      "Centralized synchronized customer conversations into a unified dashboard, streamlining support workflows and reducing manual message forwarding.",
-      "Collaborated with developers and QA testers to troubleshoot issues, validate features, and deliver reliable production releases.",
+      "Built and deployed a Laravel and Vue.js ERP system that supports 100+ concurrent users.",
+      "Developed APIs and interfaces for Easify’s Admin and Accounts modules.",
+      "Connected three support platforms with two-way chat sync so teams could manage conversations in one dashboard.",
     ],
   },
   {
+    category: "Education",
     title: "B.Tech in Computer Science & Engineering",
     job: "Vimal Jyothi Engineering College, Kannur",
     date: "2020 – 2024",
     contents: [
-      "Graduated with core foundation in Data Structures, Algorithms, Software Engineering, Database Systems, and Cloud Computing.",
-      "Completed projects in Machine Learning, Computer Vision, and Web Development.",
-      "Active participant in technical symposiums, hackathons, and software development workshops.",
+      "Studied algorithms, database systems, software engineering and cloud computing.",
+      "Built projects in machine learning, computer vision and web development, and took part in hackathons.",
     ],
   },
 ];

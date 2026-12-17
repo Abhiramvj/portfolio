@@ -4,21 +4,24 @@ import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
 import Experiences from "./sections/Experiences";
-import Testimonial from "./sections/Testimonial";
 import Contact from "./sections/Contact";
-import Footer from './sections/Footer';
+import Footer from "./sections/Footer";
 
 const App = () => {
   return (
-    <div className="container mx-auto max-w-7xl">
+    <div className="w-full min-h-screen overflow-x-hidden">
       <Navbar />
+      {/* Hero section renders full width edge-to-edge */}
       <Hero />
-      <About />
-      <Projects />
-      <Experiences />
-      <Testimonial />
-      <Contact />
-      <Footer/>
+      
+      {/* Subsequent content sections are centered within container */}
+      <main className="container mx-auto max-w-7xl">
+        <About />
+        <Projects />
+        <Experiences />
+        <Contact />
+        <Footer />
+      </main>
     </div>
   );
 };

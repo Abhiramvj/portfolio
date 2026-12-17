@@ -1,101 +1,47 @@
-import { FlipWords } from "./FlipWords";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+
+const reveal = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
 
 const HeroText = () => {
-  const words = ["Secure", "Modern", "Scalable"];
-  const variants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0 },
-  };
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="z-10 mt-20 text-center md:mt-40 md:text-left rounded-3xl bg-clip-text">
-      {/* Desktop View */}
-      <div className="flex-col hidden md:flex c-space">
-        <motion.h1
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi, I'm Abhiram
-        </motion.h1>
-        <div className="flex flex-col items-start">
-          <motion.p
-            className="text-5xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            A Developer <br /> Dedicated to Crafting
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-black text-white text-8xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Solutions
-          </motion.p>
-        </div>
-      </div>
-      {/* Mobile View */}
-      <div className="flex- flex-col space-y-6 md:hidden">
-        <motion.p
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi, I'm Abhiram
-        </motion.p>
-        <div>
-          <motion.p
-            className="text-5xl font-black text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            Building
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-bold text-white text-7xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-black text-neutral300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Applications
-          </motion.p>
-        </div>
-      </div>
-    </div>
+    <motion.div
+      className="mt-24 text-center text-white drop-shadow-[0_2px_8px_#030412] md:mt-[18vh] md:w-1/2 md:text-left"
+      initial={reduceMotion ? false : "hidden"}
+      animate="visible"
+      variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+    >
+      <motion.p
+        variants={reveal}
+        className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200 sm:text-sm"
+      >
+        <span aria-hidden="true" className="text-orange-300">&lt;/&gt; </span>
+        Full-stack developer
+      </motion.p>
+      <motion.h1
+        variants={reveal}
+        className="mt-4 text-[clamp(3rem,14vw,5rem)] font-extrabold leading-[0.98] tracking-tight md:text-[clamp(4rem,7.5vw,7rem)]"
+      >
+        Hi, I’m <br />
+        <span className="text-cyan-200">Abhiram</span>
+        <span className="text-orange-300">.</span>
+      </motion.h1>
+      <motion.p
+        variants={reveal}
+        className="mx-auto mt-5 max-w-[34ch] text-base leading-relaxed text-pretty md:mx-0 lg:text-xl"
+      >
+        I'm a full-stack developer who builds scalable, production-grade
+        web applications
+      </motion.p>
+    </motion.div>
   );
 };
 

@@ -1,48 +1,47 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { motion, useReducedMotion, useSpring } from "motion/react";
 import HeroText from "../components/HeroText";
 import ParallaxBackground from "../components/ParallaxBackground";
-import { Astronaut } from "../components/Astronaut";
-import { Float } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import { easing } from "maath";
-import { Suspense } from "react";
-import Loader from "../components/Loader";
+
+const tilt = { stiffness: 90, damping: 18 };
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 853 });
+  const reduceMotion = useReducedMotion();
+  const rotateX = useSpring(0, tilt);
+  const rotateY = useSpring(0, tilt);
+
+  function followPointer(event) {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    rotateX.set((0.5 - (event.clientY - bounds.top) / bounds.height) * 10);
+    rotateY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 16);
+  }
+
   return (
-    <section className="relative flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space">
+    <section id="home"
+      className="relative min-h-screen overflow-hidden"
+      onPointerMove={followPointer}
+      onPointerLeave={() => {
+        rotateX.set(0);
+        rotateY.set(0);
+      }}
+    >
       <ParallaxBackground />
-      <HeroText />
-      <figure
-        className="absolute inset-0 pointer-events-none z-10"
-        style={{ width: "100%", height: "100%" }}
-      >
-        <Canvas camera={{ position: [0, 1, 3] }}>
-          <Suspense fallback={<Loader />}>
-            <Float>
-              <Astronaut
-                scale={isMobile && 0.23}
-                position={isMobile && [0, -1.5, 0]}
-              />
-            </Float>
-            <Rig />
-          </Suspense>
-        </Canvas>
-      </figure>
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col gap-6 pb-8 c-space md:flex-row md:gap-0">
+        <HeroText />
+        <motion.img
+          src="/assets/abhiramavatar.png"
+          alt="Illustration of Abhiram with his laptop"
+          width={1197}
+          height={1315}
+          draggable={false}
+          className="pointer-events-none my-auto max-h-[45svh] w-4/5 self-center object-contain drop-shadow-2xl md:mt-24 md:max-h-[74svh] md:w-1/2"
+          style={reduceMotion ? {} : { transformPerspective: 900, rotateX, rotateY }}
+          animate={{ y: reduceMotion ? 0 : [0, -12, 0] }}
+          transition={{ duration: reduceMotion ? 0 : 5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+        />
+      </div>
     </section>
   );
 };
-
-function Rig() {
-  return useFrame((state, delta) => {
-    easing.damp3(
-      state.camera.position,
-      [state.mouse.x / 10, 1 + state.mouse.y / 10, 3],
-      0.5,
-      delta
-    );
-  });
-}
 
 export default Hero;

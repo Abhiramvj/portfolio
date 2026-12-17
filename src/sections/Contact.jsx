@@ -1,7 +1,10 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import Alert from "../components/Alert";
-import { Particles } from "../components/Particles";
+const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_ef63j7i";
+const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const contactEmail = "abhiramsanthosh2@gmail.com";
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -9,121 +12,86 @@ const Contact = () => {
     message: "",
   });
   const [isLoading, setIsLoading] = useState(false);
-  const [showAlert, setShowAlert] = useState(false);
-  const [alertType, setAlertType] = useState("success");
-  const [alertMessage, setAlertMessage] = useState("");
+  const [feedback, setFeedback] = useState(null);
   const handleChange = (e) => {
+    setFeedback(null);
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-  const showAlertMessage = (type, message) => {
-    setAlertType(type);
-    setAlertMessage(message);
-    setShowAlert(true);
-    setTimeout(() => {
-      setShowAlert(false);
-    }, 5000);
-  };
+  const showAlertMessage = (type, message) => setFeedback({ type, message });
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isLoading) return;
+    if (!templateId || !publicKey) {
+      showAlertMessage("danger", "The contact form is temporarily unavailable.");
+      return;
+    }
+    setFeedback(null);
     setIsLoading(true);
 
     try {
-      console.log("From submitted:", formData);
       await emailjs.send(
-        "service_79b0nyj",
-        "template_17us8im",
+        serviceId,
+        templateId,
         {
+          ...formData,
+          title: "Portfolio inquiry",
+          time: new Date().toISOString(),
           from_name: formData.name,
           to_name: "Abhiram",
           from_email: formData.email,
-          to_email: "abhiramsanthosh2@gmail.com",
-          message: formData.message,
+          to_email: contactEmail,
         },
-        "pn-Bw_mS1_QQdofuV"
+        { publicKey }
       );
-      setIsLoading(false);
       setFormData({ name: "", email: "", message: "" });
-      showAlertMessage("success", "You message has been sent!");
-    } catch (error) {
+      showAlertMessage("success", "Your message has been sent!");
+    } catch {
+      showAlertMessage("danger", "Your message could not be sent. Please try again.");
+    } finally {
       setIsLoading(false);
-      console.log(error);
-      showAlertMessage("danger", "Somthing went wrong!");
     }
   };
   return (
-    <section className="relative flex items-center c-space section-spacing">
-      <Particles
-        className="absolute inset-0 -z-50"
-        quantity={100}
-        ease={80}
-        color={"#ffffff"}
-        refresh
-      />
-      {showAlert && <Alert type={alertType} text={alertMessage} />}
-      <div className="flex flex-col items-center justify-center max-w-md p-5 mx-auto border border-white/10 rounded-2xl bg-primary">
-        <div className="flex flex-col items-start w-full gap-5 mb-10">
-          <h2 className="text-heading">Let's Talk</h2>
-          <p className="font-normal text-neutral-400">
-            Whether you're loking to build a new website, improve your existing
-            platform, or bring a unique project to life, I'm here to help
+    <section id="contact" className="c-space my-20 md:my-28" aria-labelledby="contact-title">
+      <div className="grid gap-8 rounded-3xl border border-cyan-200/15 bg-[radial-gradient(ellipse_at_top_left,#123447,transparent_60%)] bg-midnight p-5 sm:p-9 lg:grid-cols-[2fr_3fr] lg:gap-14 lg:p-12">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-200">
+            <span className="text-orange-300" aria-hidden="true">{"// "}</span>
+            Contact
+          </p>
+          <h2 id="contact-title" className="mt-4 text-5xl font-bold tracking-tight lg:text-6xl">
+            Let’s talk<span className="text-orange-300">.</span>
+          </h2>
+          <p className="mt-4 max-w-sm text-lg leading-relaxed text-slate-300">
+            Have a project in mind or a role you’d like to discuss? Tell me a
+            little about it and I’ll get back to you by email.
           </p>
         </div>
-        <form className="w-full" onSubmit={handleSubmit}>
-          <div className="mb-5">
-            <label htmlFor="name" className="feild-label">
-              Full Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="field-input field-input-focus"
-              placeholder="John Doe"
-              autoComplete="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
+        <form className="grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
+          <label className="field-label">
+            Your name
+            <input name="name" autoComplete="name" className="field-input"
+              placeholder="Full name" value={formData.name} onChange={handleChange} disabled={isLoading} required />
+          </label>
+          <label className="field-label">
+            Email address
+            <input name="email" type="email" autoComplete="email" className="field-input"
+              placeholder="you@example.com" value={formData.email} onChange={handleChange} disabled={isLoading} required />
+          </label>
+          <label className="field-label sm:col-span-2">
+            Message
+            <textarea name="message" rows={5} className="field-input resize-y"
+              placeholder="What would you like to work on?" value={formData.message} onChange={handleChange} disabled={isLoading} required />
+          </label>
+          <div className="flex flex-col-reverse gap-4 sm:col-span-2 sm:flex-row sm:items-center">
+            <p role="status" className={`text-sm sm:flex-1 ${feedback?.type === "danger" ? "text-orange-200" : "text-cyan-200"}`}>
+              {feedback?.message}
+            </p>
+            <button disabled={isLoading} type="submit"
+              className="cursor-pointer rounded-full bg-cyan-200 px-6 py-3 font-semibold text-primary transition-colors hover:bg-orange-200 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">
+              {isLoading ? "Sending…" : "Send message ↗"}
+            </button>
           </div>
-          <div className="mb-5">
-            <label htmlFor="email" className="feild-label">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="field-input field-input-focus"
-              placeholder="JohnDoe@email.com"
-              autoComplete="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="mb-5">
-            <label htmlFor="message" className="feild-label">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              type="text"
-              rows="4"
-              className="field-input field-input-focus"
-              placeholder="Share your thoughts..."
-              autoComplete="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full px-1 py-3 text-lg text-center rounded-md cursor-pointer bg-radial from-lavender to-royal hover-animation"
-          >
-            {!isLoading ? "Send" : "Sending..."}
-          </button>
         </form>
       </div>
     </section>

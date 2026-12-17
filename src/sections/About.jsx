@@ -1,117 +1,66 @@
-import { useRef } from "react";
-import Card from "../components/Card";
 import { Globe } from "../components/Globe";
 import CopyEmailButton from "../components/CopyEmailButton";
-import { Frameworks } from "../components/Frameworks";
 
-const About = () => {
-  const grid2Container = useRef();
-  return (
-    <section className="c-space section-spacing" id="about">
-      <h2 className="text-heading">About Me</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12">
-        {/* Grid 1 */}
-        <div className="flex items-end grid-default-color grid-1">
-          <img
-            src="assets/coding-pov.png"
-            className="absolute scale-[1.75] -right-[5rem] -top-[1rem] md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
-          />
-          <div className="z-10">
-            <p className="headtext">Hi, I'm Abhiram Santhosh</p>
-            <p className="subtext">
-              Full-Stack Developer with 1.5+ years of experience shipping production web applications with Laravel, PHP, MySQL, and Vue.js. Passionate about building robust systems and scalable solutions.
-            </p>
-          </div>
-          <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
+const stack = [
+  { area: "Frontend", tools: "Vue.js, React, TypeScript" },
+  { area: "Backend", tools: "PHP, Python, Laravel, REST APIs" },
+  { area: "Data & cloud", tools: "MySQL, Redis, AWS, Docker" },
+];
+
+const About = () => (
+  <section id="about" aria-labelledby="about-title" className="c-space mt-20 md:mt-30">
+    <div className="flex items-center gap-5">
+      <h2 id="about-title" className="font-mono text-sm uppercase tracking-[0.18em] text-cyan-200">
+        <span aria-hidden="true" className="text-orange-300">{"// "}</span>
+        About me
+      </h2>
+      <div className="h-px flex-1 bg-gradient-to-r from-cyan-200/30 to-transparent" />
+    </div>
+
+    <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+      <div>
+        <h3 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          Abhiram Santhosh<span className="text-orange-300">.</span>
+        </h3>
+        <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-slate-300">
+          <p>
+            I’m a full-stack software developer. I build web applications from
+            the ground up. I design how data is stored and shape what
+            people see and do on screen.
+          </p>
+          <p>
+            I especially enjoy figuring out how different parts of a system
+            fit together. That might mean connecting two services through an
+            API, speeding up a slow query, or turning a repetitive task into
+            a single click.
+          </p>
         </div>
-        {/* Grid 2 */}
-        <div className="grid-default-color grid-2">
-          <div
-            ref={grid2Container}
-            className="flex items-center justify-center w-full h-full"
-          >
-            <p className="flex items-end text-5xl text-gray-500">
-              CODE IS CRAFT
-            </p>
-            <Card
-              style={{ rotate: "75deg", top: "30%", left: "20%" }}
-              text="REST APIs"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-30deg", top: "60%", left: "45%" }}
-              text="SOLID"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "90deg", bottom: "30%", left: "70%" }}
-              text="RBAC"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "55%", left: "0%" }}
-              text="Clean Code"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "20deg", top: "10%", left: "38%" }}
-              text="Optimization"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "30deg", top: "70%", left: "70%" }}
-              image="assets/logos/react.svg"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "70%", left: "25%" }}
-              image="assets/logos/javascript.svg"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "5%", left: "10%" }}
-              image="assets/logos/git.svg"
-              containerRef={grid2Container}
-            />
-          </div>
-        </div>
-        {/* Grid 3 */}
-        <div className="grid-black-color grid-3">
-          <div className="z-10 w-[50%]">
-            <p className="headtext">Location & Time Zone</p>
-            <p className="subtext">
-              Based in Thalassery, Kerala, India (IST) and open to remote work worldwide
-            </p>
-          </div>
-          <figure className="absolute left-[30%] top-[10%]">
-            <Globe />
-          </figure>
-        </div>
-        {/* Grid 4 */}
-        <div className="grid-special-color grid-4">
-          <div className="flex flex-col items-center justify-center gap-4 size-full">
-            <p className="text-center headtext">
-              Do you want to start a project together?
-            </p>
-            <CopyEmailButton />
-          </div>
-        </div>
-        {/* Grid 5 */}
-        <div className="grid-default-color grid-5">
-          <div className="z-10 w-[50%]">
-            <p className="headText">Tech Stack</p>
-            <p className="subtext">
-              I specialize in a variety of languages, frameworks, and tools that
-              allow me to build robust and scalable applications
-            </p>
-          </div>
-          <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">
-            <Frameworks />
-          </div>
+        <div className="mt-7 inline-flex rounded-full bg-gradient-to-r from-cyan-300 to-orange-300 p-px">
+          <CopyEmailButton />
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="relative isolate min-h-80 overflow-hidden rounded-3xl border border-cyan-200/15 bg-gradient-to-b from-midnight to-cyan-950 p-7 text-center lg:min-h-96">
+        <p className="font-mono text-xs uppercase tracking-widest text-cyan-200">
+          IST · UTC +05:30
+        </p>
+        <h3 className="mt-2 text-2xl font-semibold">Thalassery, Kerala, India</h3>
+        <p className="mt-1 text-slate-300">Open to remote work worldwide</p>
+        <div aria-hidden="true" className="absolute top-32 left-1/2 -z-10 w-[30rem] -translate-x-1/2">
+          <Globe />
+        </div>
+      </div>
+    </div>
+
+    <dl className="mt-10 grid gap-6 border-y border-white/10 py-7 md:grid-cols-3">
+      {stack.map(({ area, tools }) => (
+        <div key={area} className="border-l-2 border-cyan-300/40 pl-4 transition-colors hover:border-orange-300">
+          <dt className="font-mono text-xs uppercase tracking-widest text-cyan-200">{area}</dt>
+          <dd className="mt-2 text-lg font-medium">{tools}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);
 
 export default About;
